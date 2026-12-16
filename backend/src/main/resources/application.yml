@@ -1,0 +1,33 @@
+server:
+  port: 8080
+  tomcat:
+    max-swallow-size: 550MB
+spring:
+  application:
+    name: cloudvault
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/cloudvault}
+    username: ${DB_USERNAME:cloudvault}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 50
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+cloudvault:
+  storage:
+    primary: ${STORAGE_PRIMARY:./data/storage-a}
+    replica: ${STORAGE_REPLICA:./data/storage-b}
+  max-file-size-bytes: ${MAX_FILE_SIZE_BYTES:524288000}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
